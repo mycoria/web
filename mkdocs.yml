@@ -1,6 +1,7 @@
 # Docs: https://squidfunk.github.io/mkdocs-material/setup/
 
 site_name: Mycoria
+site_url: https://mycoria.org/
 site_description: A resilient overlay network without a center. Your address is your key. Your apps stay the same.
 site_author: 'Mycoria Authors'
 
