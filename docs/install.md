@@ -2,11 +2,21 @@
 
 ## Packages
 
+On Linux, Mycoria also runs [as a container](https://github.com/mycoria/mycoria#container-image).
+
 _We haven't packaged Mycoria yet for any platform. If you want to help out, it is much appreciated. Specifically, we are looking for help with packaging for Windows WinGet, .deb, .rpm and inclusion in Linux distros._
 
 ## Manual Install
 
 !!! tip "More platforms are planned, help is welcome!"
+
+!!! info "Do you already have a Mycoria address?"
+
+    `config generate` creates a new identity, and with it a new address. To keep yours, skip that step:
+
+    - __Quick start on Windows:__ your config and identity are already in the right place.
+    - __Quick start on Linux:__ stop that router and move its files instead: `mv /root/.mycoria/* /opt/mycoria/`
+    - __Mycoria v0.5:__ routers of v0.5 do not connect with newer ones. Update all of yours, as the [release notes](https://github.com/mycoria/mycoria/releases/tag/v0.6.0) describe.
 
 ### Windows (amd64, arm64)
 
@@ -20,8 +30,10 @@ Invoke-WebRequest -Uri "https://github.com/mycoria/mycoria/releases/latest/downl
 # Or, download arm64 version:
 # Invoke-WebRequest -Uri "https://github.com/mycoria/mycoria/releases/latest/download/mycoria_windows_arm64.exe" -OutFile "mycoria.exe"
 
-# Generate config file.
-.\mycoria.exe config generate | Tee-Object -FilePath "config.yaml"
+# Generate config file and identity, in .mycoria in your user profile.
+# Add your country code, such as DE or US-DC.
+# Without it, Mycoria looks it up at reallyfreegeoip.org.
+.\mycoria.exe config generate
 
 # Install and enable systemd service
 # WIP...
@@ -33,17 +45,23 @@ Invoke-WebRequest -Uri "https://github.com/mycoria/mycoria/releases/latest/downl
 
 ### Linux (amd64, arm64, armv7)
 
+Install as root:
+
 ``` sh
-# Create directory and download binary.
-mkdir /opt/mycoria
+# Create a private directory, as it will hold the key.
+mkdir -m 700 /opt/mycoria
+
+# Download binary.
 wget https://github.com/mycoria/mycoria/releases/latest/download/mycoria_linux_amd64 -O /opt/mycoria/mycoria
 # Or, download for a different architecture:
 # arm64: wget https://github.com/mycoria/mycoria/releases/latest/download/mycoria_linux_arm64 -O /opt/mycoria/mycoria
 # armv7: wget https://github.com/mycoria/mycoria/releases/latest/download/mycoria_linux_armv7 -O /opt/mycoria/mycoria
 chmod +x /opt/mycoria/mycoria
 
-# Generate config file.
-/opt/mycoria/mycoria config generate | tee /opt/mycoria/config.yaml
+# Generate config file and identity.
+# Add your country code, such as DE or US-DC.
+# Without it, Mycoria looks it up at reallyfreegeoip.org.
+/opt/mycoria/mycoria config generate --dir /opt/mycoria
 
 # Install and enable systemd service
 curl https://raw.githubusercontent.com/mycoria/mycoria/master/packaging/mycoria.service | sudo tee /etc/systemd/system/mycoria.service
@@ -64,7 +82,7 @@ curl [fd00::b909]/table
 !!! info "Why does Mycoria need my country code?"
 
     It's a vital part of the scalable routing concept.  
-    [Read more about it here.](/concept/#scalable-routing)
+    [Read more about it here.](concept.md#scalable-routing)
     
     If you pick an incorrect one, it will undermine _your_ routing performance.
 
