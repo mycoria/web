@@ -30,6 +30,20 @@ Second, within a country prefix, Mycoria uses address-distance routing. This mea
 
 In addition, further route exploration procedures may reveal better paths. These can then be used directly with source routing, see [Layers](#layers).
 
+### How a Hash Gets a Country Prefix
+
+An address is a hash, and nobody can choose what a hash looks like. So Mycoria tries until one fits: it hashes the public key together with a small number, the _easing_, and counts that number up until the address starts with the prefix of the country. If none fits after many tries, it starts again with a new key.
+
+                public key + easing
+                       │
+                       ▼
+                    BLAKE3
+                       │
+                       ▼
+    fd1f:2cf7:903:b50b:e4cb:5c4c:270e:360c
+
+Without the easing, every try would need a new key, which takes much longer to create than a hash, especially with post-quantum cryptography. The easing is not a secret: a router sends it along with its public key, so that others can calculate the same hash and check the address.
+
 ## Layers
 
 After a router receives a packet, it is first handed to the switch. The switch handles source-routed packets ("frames"). These packets have the whole path within the packet header, so routers do not have to look up their table and do not necessary need to know the way to the destination. The switch labels in the switch block of the packet tells the switch which interface it should forward the packet to. This decreases the load on the router and also lays the groundwork for non-routable private addresses - more on that later.
