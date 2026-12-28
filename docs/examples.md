@@ -1,3 +1,7 @@
+---
+description: "Mycoria configurations to copy: a server at home, low-end devices, relays, public services, private use and separate networks."
+---
+
 # Examples
 
 Easy starters for common use cases.  

@@ -1,3 +1,7 @@
+---
+description: "The main settings in Mycoria's config file, explained in an example config."
+---
+
 # Configure
 
 If you do not have a config file yet, generate the default config and an identity with:

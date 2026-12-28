@@ -1,3 +1,7 @@
+---
+description: "Who is behind Mycoria, how to help and get in touch, and where its name comes from."
+---
+
 # About
 
 Mycoria is free and open source software under the [BSD 3-Clause license](https://github.com/mycoria/mycoria/blob/master/LICENSE). It is developed [on GitHub](https://github.com/mycoria/mycoria), and so is [this website](https://github.com/mycoria/web).

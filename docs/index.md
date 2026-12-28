@@ -1,3 +1,7 @@
+---
+description: "Mycoria is an open source overlay network that gives each of your devices a permanent IPv6 address and encrypts the traffic between them end to end, on Linux and Windows."
+---
+
 <div class="opening" markdown>
 
 # ![Mycoria](assets/mycoria-wordmark-light.svg#only-light){ width="448" height="108" } ![Mycoria](assets/mycoria-wordmark-dark.svg#only-dark){ width="448" height="108" } { #mycoria }

@@ -1,3 +1,7 @@
+---
+description: "Answers about Mycoria: how it differs from a VPN, what others can see, who can reach your device, open ports, updates, and what to do when something does not work."
+---
+
 # FAQ
 
 If your question is not here, ask it in the [discussions on GitHub](https://github.com/mycoria/mycoria/discussions).

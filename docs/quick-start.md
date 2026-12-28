@@ -1,3 +1,7 @@
+---
+description: "Connect two devices with Mycoria: start a router on each, ping one from the other, open a service and use names."
+---
+
 # Quick Start
 
 Set up two devices, and they can reach each other.

@@ -1,3 +1,7 @@
+---
+description: "How Mycoria works: addresses that are derived from keys, country prefixes, scalable routing, the layers of the network and its cryptography."
+---
+
 # Concept
 
 ## Simplicity

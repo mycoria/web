@@ -1,3 +1,7 @@
+---
+description: "How to install Mycoria on Linux and Windows, and on Linux, run it as a service and set up .myco names."
+---
+
 # Install
 
 ## Packages
