@@ -93,23 +93,30 @@ In order to use `.myco` domains, you need to tell Linux to resolve `.myco` using
 As there are so many different systems and configuration options, help here is much appreciated.  
 (This is such a mess on Linux - we probably won't try to auto-configure this until it gets better.)
 
+Which option fits your system?
+
+- If you use Portmaster, use option 4.
+- If `resolvectl status` shows `resolv.conf mode: stub`, as on Ubuntu, use option 2. If systemd-networkd manages your network, as on many servers, option 1 works too.
+- If not, and NetworkManager manages your network, as on a Debian desktop, use option 3.
+- Otherwise, let a DNS server on the same computer forward `.myco` to `fd00::b909`, or use the addresses directly.
+
+Create the files as root. Afterwards, `getent hosts router.myco` should print `fd00::b909`, and the dashboard opens at `http://router.myco/`.
+
 #### Option 1: systemd-networkd
 
-Create this file
+This needs systemd-resolved too. Create this file:
 
-``` sh
-/etc/systemd/network/mycoria.network
-```
-
-with the following contents:
-
-``` ini
+``` ini title="/etc/systemd/network/mycoria.network"
 [Match]
 Name=mycoria
 
 [Network]
 DNS=fd00::b909
 Domains=~myco
+# Keep what Mycoria sets, such as its address. systemd-networkd removes it otherwise.
+KeepConfiguration=yes
+# Don't wait for router advertisements, as this can delay the boot.
+IPv6AcceptRA=no
 ```
 
 To make sure the changes are picked up do:
@@ -120,63 +127,59 @@ sudo networkctl reload
 
 #### Option 2: systemd-resolved
 
-Create this file
+This works with any network manager. Create this file:
 
-``` sh
-/etc/systemd/resolved.conf.d/mycoria.conf
+``` ini title="/etc/systemd/system/mycoria-dns.service"
+[Unit]
+Description=Resolve .myco domains with Mycoria
+BindsTo=sys-subsystem-net-devices-mycoria.device
+After=sys-subsystem-net-devices-mycoria.device systemd-resolved.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=resolvectl dns mycoria fd00::b909
+ExecStart=resolvectl domain mycoria ~myco
+
+[Install]
+WantedBy=sys-subsystem-net-devices-mycoria.device
 ```
 
-with the following contents:
+Then enable it while Mycoria is running:
 
-``` ini
-[Resolve]
-DNS=fd00::b909
-Domains=~myco
+```sh
+sudo systemctl enable --now mycoria-dns
+```
+
+Note: this may warn about a "non-existent unit". That is fine, as systemd creates it together with Mycoria's interface.
+
+#### Option 3: NetworkManager with dnsmasq
+
+This is for systems without systemd-resolved. NetworkManager starts dnsmasq, which sends `.myco` to Mycoria and everything else to your usual DNS servers. Install it first:
+
+``` sh
+# On other systems, the package is often called dnsmasq.
+sudo apt install dnsmasq-base
+```
+
+Then create these two files:
+
+``` ini title="/etc/NetworkManager/conf.d/mycoria.conf"
+[main]
+dns=dnsmasq
+```
+
+``` ini title="/etc/NetworkManager/dnsmasq.d/mycoria.conf"
+server=/myco/fd00::b909
 ```
 
 To make sure the changes are picked up do:
 
-```sh
-sudo systemctl restart systemd-resolved
-```
-
-Note: If you have another global resolver configured, make sure it has `Domains=~.` set for better compatibility. Otherwise all queries might be first routed to mycoria and then your other resolver. It still works, but you loose a couple milliseconds.
-
-#### Option 3: NetworkManager
-
 ``` sh
-nmcli connection modify mycoria ipv6.dns "fd00::b909"
-nmcli connection modify mycoria ipv6.dns-search "myco"
-nmcli connection modify mycoria ipv6.dns-options "inet6 timeout:1 attempts:1"
-nmcli connection modify mycoria ipv6.dns-priority "1000"
-
-# Check interface settings with:
-nmcli connection show mycoria
-# Check full status with
-nmcli
+sudo systemctl restart NetworkManager
 ```
 
-If this does not work or you have multiple mycoria interfaces in nmcli, try resetting the NetworkManager interface settings for mycoria:
-
-``` sh
-nmcli connection delete mycoria
-sudo rm /etc/NetworkManager/system-connections/mycoria.nmconnection
-```
-
-#### Option 4: IPv6 Router Advertisements (ND/SLAAC)
-
-Mycoria sends router advertisements that advertise the DNS server (RDNSS) and the `.myco` domain (DNSSL).  
-If you can make your Linux accept these, everything _might_ auto-configure.
-
-Starting point:  
-
-``` sh
-sudo sysctl -w net.ipv6.conf.mycoria.accept_ra=1
-```
-
-_The rest is up to you._
-
-#### Option 5: Portmaster
+#### Option 4: Portmaster
 
 If you are using [Portmaster](https://safing.io/), you can simply add this to the configured DNS Servers:
 
