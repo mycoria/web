@@ -155,6 +155,22 @@
   }
 }
 
+/* The site name in the header and the menu, which links to the start page. */
+.md-header__topic > a,
+.md-nav__title > a {
+  transition: opacity 0.25s, visibility 0.15s;
+}
+
+.md-header__topic > a:hover,
+.md-nav__title > a:hover {
+  opacity: 0.7;
+}
+
+/* Out of the tab order while the header shows the page's title instead. */
+.md-header__title--active .md-header__topic > a {
+  visibility: hidden;
+}
+
 /* The start page: the wordmark with its tagline, and the story of the name
    between the forest and its roots. */
 .md-typeset .opening,
