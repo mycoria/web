@@ -1,42 +1,201 @@
-/* Docs: https://squidfunk.github.io/mkdocs-material/setup/changing-the-colors/ */
+/*
+ * Mycoria's look: the navy and sea green of the logo, for the light and the
+ * dark theme, mostly in the shades that the dashboard uses.
+ *
+ * Text has a contrast of at least 4.5:1 to its background (WCAG AA). The
+ * logo's own sea green, #008f86, has less on a light background, so the light
+ * theme uses a slightly darker shade of it, which has enough, also on code.
+ *
+ * Docs: https://squidfunk.github.io/mkdocs-material/setup/changing-the-colors/
+ */
 
-/* Color variables */
+/* Header and footer, which are navy in both themes. */
 :root {
-  /* Primary color shades */
-  --md-primary-fg-color:               #2d2c28;
-  --md-primary-bg-color:               #c6c6c4;
-
-  /* Accent color shades */
-  --md-accent-fg-color:                #9eb62c;
-  --md-accent-bg-color:                #4c7d5e;
-
-  /* Default color shades */
-  --md-default-fg-color:               #2c2b27;
-  --md-default-bg-color:               #f8f7f2;
-
-  /* Link color */
-  --md-typeset-a-color:              var(--md-accent-bg-color);
-
-  /* Mark color */
-  --md-typeset-mark-color:           #9fb62c69;
-
-  /* Code Blocks & Syntax Highlighting */
-  --md-code-fg-color: #c6c6c4;
-  --md-code-fg-color--light: #9c9a9a;
-  --md-code-bg-color: #2d2c28;
-  --md-code-hl-color: #2977ff;
-  --md-code-hl-color--light: #2977ff1a;
-  --md-code-hl-number-color: #e6695b;
-  --md-code-hl-special-color: #f06090;
-  --md-code-hl-function-color: #c973d9;
-  --md-code-hl-constant-color: #9383e2;
-  --md-code-hl-keyword-color: #6791e0;
-  --md-code-hl-string-color: #2fb170;
-  --md-code-hl-name-color:             var(--md-code-fg-color);
-  --md-code-hl-operator-color:         var(--md-code-fg-color--light);
-  --md-code-hl-punctuation-color:      var(--md-code-fg-color--light);
-  --md-code-hl-comment-color:          var(--md-code-fg-color--light);
-  --md-code-hl-generic-color:          var(--md-code-fg-color--light);
-  --md-code-hl-variable-color:         var(--md-code-fg-color--light);
+  --md-primary-fg-color: #14213d;
+  --md-primary-fg-color--dark: #0c1425;
+  --md-primary-bg-color: #eef1f6;
+  --md-primary-bg-color--light: #a3b0c9;
 }
 
+[data-md-color-scheme] {
+  --md-footer-bg-color: var(--md-primary-fg-color);
+  --md-footer-bg-color--dark: var(--md-primary-fg-color--dark);
+  --md-footer-fg-color: var(--md-primary-bg-color);
+  --md-footer-fg-color--light: #d5dceb;
+  --md-footer-fg-color--lighter: var(--md-primary-bg-color--light);
+}
+
+/* The light theme, and paper: :root is for prints from the dark theme. */
+:root,
+[data-md-color-scheme="default"] {
+  /* Text, from strong to muted. */
+  --md-default-fg-color: #14213d;
+  --md-default-fg-color--light: #55617c;
+  --md-default-fg-color--lighter: #c6cfdf;
+  --md-default-fg-color--lightest: #e8ecf4;
+
+  /* Links, and what the pointer is on. */
+  --md-typeset-a-color: #007d75;
+  --md-accent-fg-color: #00524c;
+  --md-accent-fg-color--transparent: #007d751a;
+
+  /* Code. */
+  --md-code-fg-color: #14213d;
+  --md-code-bg-color: #f1f4f9;
+  --md-code-bg-color--light: #f1f4f9e6;
+  --md-code-bg-color--lighter: #f1f4f98a;
+  --md-code-hl-keyword-color: #0b4a94;
+  --md-code-hl-string-color: #336100;
+  --md-code-hl-number-color: #985200;
+  --md-code-hl-constant-color: #8f35e0;
+  --md-code-hl-function-color: #8f35e0;
+  --md-code-hl-special-color: #bf2338;
+}
+
+/* Only on screens, as the theme does it: paper stays white. */
+@media screen {
+  [data-md-color-scheme="slate"] {
+    --md-default-fg-color: #eef1f6;
+    --md-default-fg-color--light: #a3b0c9;
+    --md-default-fg-color--lighter: #4a6aa5;
+    --md-default-fg-color--lightest: #2f4269;
+    --md-default-bg-color: #0f1a30;
+
+    --md-typeset-a-color: #2dd4bf;
+    --md-accent-fg-color: #7eeadb;
+    --md-accent-fg-color--transparent: #2dd4bf1a;
+
+    --md-code-fg-color: #d5dceb;
+    --md-code-bg-color: #14213d;
+    --md-code-bg-color--light: #14213de6;
+    --md-code-bg-color--lighter: #14213d8a;
+    --md-code-hl-keyword-color: #8cc8ff;
+    --md-code-hl-string-color: #b5e378;
+    --md-code-hl-number-color: #ffac40;
+    --md-code-hl-constant-color: #b48cff;
+    --md-code-hl-function-color: #b48cff;
+    --md-code-hl-special-color: #ff7a85;
+  }
+}
+
+/* Paper gets only the pictures for light backgrounds, also from the dark
+   theme, for which the theme's own rule covers only screens. */
+@media print {
+  .md-typeset img[src$="#only-dark"] {
+    display: none;
+  }
+}
+
+/* The switch for the theme in the header: an icon for each theme, and a thumb
+   that slides below the active one. */
+.theme-switch {
+  position: relative;
+  display: flex;
+  align-self: center;
+  padding: 0.1rem;
+  margin: 0 0.4rem;
+  background-color: #00000042;
+  border-radius: 0.9rem;
+}
+
+.no-js .theme-switch {
+  display: none;
+}
+
+/* The theme's script sets "hidden" on all but the active one. */
+.theme-switch__option {
+  z-index: 1;
+  display: block;
+  padding: 0.35rem 0.45rem;
+  color: var(--md-primary-bg-color--light);
+  cursor: pointer;
+  border-radius: 0.8rem;
+  transition: color 0.2s;
+}
+
+.theme-switch__option svg {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
+.theme-switch__option:hover {
+  color: var(--md-primary-bg-color);
+}
+
+.theme-switch .md-option:checked + .theme-switch__option {
+  color: var(--md-primary-fg-color);
+}
+
+.theme-switch .md-option:focus-visible + .theme-switch__option {
+  outline: 0.1rem solid var(--md-primary-bg-color);
+  outline-offset: 0.1rem;
+}
+
+.theme-switch__thumb {
+  position: absolute;
+  width: 1.8rem;
+  height: 1.6rem;
+  background-color: var(--md-primary-bg-color--light);
+  border-radius: 0.8rem;
+  transition: transform 0.2s;
+}
+
+.theme-switch .md-option:nth-of-type(2):checked ~ .theme-switch__thumb {
+  transform: translateX(100%);
+}
+
+.theme-switch .md-option:nth-of-type(3):checked ~ .theme-switch__thumb {
+  transform: translateX(200%);
+}
+
+/* On phones, the space goes to the site name. */
+@media screen and (max-width: 30em) {
+  .theme-switch {
+    margin: 0;
+  }
+}
+
+/* The site name in the header and the menu, which links to the start page. */
+.md-header__topic > a,
+.md-nav__title > a {
+  transition: opacity 0.25s, visibility 0.15s;
+}
+
+.md-header__topic > a:hover,
+.md-nav__title > a:hover {
+  opacity: 0.7;
+}
+
+/* Out of the tab order while the header shows the page's title instead. */
+.md-header__title--active .md-header__topic > a {
+  visibility: hidden;
+}
+
+/* The start page: the wordmark with its tagline, and the story of the name
+   between the forest and its roots. */
+.md-typeset .opening,
+.md-typeset .story {
+  text-align: center;
+}
+
+.md-typeset .opening {
+  margin: 1rem 0 3rem;
+}
+
+.md-typeset .opening h1 {
+  margin: 0 0 1.2rem;
+}
+
+.md-typeset .story {
+  margin: 4.5rem 0;
+  text-wrap: balance;
+}
+
+/* The forest above the words and the roots below them. */
+.md-typeset .story p:first-child {
+  margin: 0 0 2rem;
+}
+
+.md-typeset .story p:last-child {
+  margin: 2rem 0 0;
+}

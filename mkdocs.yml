@@ -1,7 +1,8 @@
 # Docs: https://squidfunk.github.io/mkdocs-material/setup/
 
 site_name: Mycoria
-site_description: Connectivity Freedom of the Original Internet
+site_url: https://mycoria.org/
+site_description: A resilient overlay network without a center. Your address is your key. Your apps stay the same.
 site_author: 'Mycoria Authors'
 
 docs_dir: docs/
@@ -21,10 +22,36 @@ nav:
 
 theme:
   name: 'material'
+  # Changed copies of the theme's templates.
+  custom_dir: overrides
   font:
     text: Hind
-  logo: assets/logo/icon_transp_bg.png
-  favicon: assets/favicon.png
+  # The header is navy in both themes, so it always shows the icon for dark backgrounds.
+  logo: assets/mycoria-icon-dark.svg
+  favicon: assets/favicon.svg
+  # The colours of both themes are in stylesheets/extra.css. The first entry
+  # follows the system, and is the default.
+  palette:
+    - media: "(prefers-color-scheme)"
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/monitor
+        name: System theme
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Light theme
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Dark theme
   icon:
     repo: fontawesome/brands/github
   features:
@@ -66,3 +93,8 @@ markdown_extensions:
 plugins:
   - search
   - privacy
+
+# Report links to headings that do not exist.
+validation:
+  links:
+    anchors: warn

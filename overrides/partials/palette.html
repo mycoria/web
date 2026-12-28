@@ -1,0 +1,21 @@
+{#-
+  The theme's partial, from Material for MkDocs 9.8.3, as a switch that shows all
+  themes with the active one marked, instead of a button that goes to the next.
+  Compare it with the theme's partial when updating the theme.
+-#}
+<form class="md-header__option" data-md-component="palette">
+  <div class="theme-switch" role="radiogroup" aria-label="Theme">
+    {% for option in config.theme.palette %}
+      {% set scheme  = option.scheme  | d("default", true) %}
+      {% set primary = option.primary | d("indigo", true) %}
+      {% set accent  = option.accent  | d("indigo", true) %}
+      <input class="md-option" data-md-color-media="{{ option.media }}" data-md-color-scheme="{{ scheme | replace(' ', '-') }}" data-md-color-primary="{{ primary | replace(' ', '-') }}" data-md-color-accent="{{ accent | replace(' ', '-') }}" aria-label="{{ option.toggle.name }}" type="radio" name="__palette" id="__palette_{{ loop.index0 }}">
+      <label class="theme-switch__option md-icon" title="{{ option.toggle.name }}" for="__palette_{{ loop.index0 }}">
+        {% include ".icons/" ~ option.toggle.icon ~ ".svg" %}
+      </label>
+    {% endfor %}
+    <span class="theme-switch__thumb"></span>
+  </div>
+</form>
+{#- The theme's script stores the choice, but does not check its input. -#}
+<script>document.getElementById("__palette_"+(__md_get("__palette")?.index??0)).checked=true</script>
